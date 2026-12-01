@@ -1,3 +1,5 @@
 p-docs
 .history
 *.lck
+.idea/
+.pio/
