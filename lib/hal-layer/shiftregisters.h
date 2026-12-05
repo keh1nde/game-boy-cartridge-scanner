@@ -9,11 +9,22 @@
 
 #pragma once
 
+#include <pins_arduino.h>
+
 #include "shiftregisters.h"
 #include "../common/common.h"
 
 // The word currently loaded onto the shift registers
 uint32_t currentWord = 0;
+uint32_t previousWord = 0;
+
+uint8_t shiftRegisterOut = 11; // D11 == COPI
+uint8_t OE_CTRL = A5;
+uint8_t LATCH = A4;
+uint32_t SR_MAXIMUM_CLOCK = 25000000;
+
+
+
 
 namespace ShiftRegister {
 	/**
