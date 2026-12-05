@@ -1,4 +1,14 @@
-#include "shiftregisters.h"
+//
+// shift-registers.cpp
+// Part of gbc_dock. A system that reads and writes from Game Boy cartridges
+//
+// This file stores the implementations for the shift registers
+//
+// Implemented by Kehinde Adeoso
+//
+
+
+#include "shiftregisters/shiftregisters.h"
 #include "Arduino.h"
 #include "SPI.h"
 
