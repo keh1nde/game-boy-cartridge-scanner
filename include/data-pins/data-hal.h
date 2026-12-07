@@ -1,5 +1,5 @@
 //
-// data-hal.cpp
+// data-hal.h
 // Part of gbc_dock. A system that reads and writes from Game Boy cartridges
 //
 // This file stores the implementations for the data pin abstraction layer
