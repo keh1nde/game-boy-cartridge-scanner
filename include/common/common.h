@@ -6,6 +6,7 @@
 //
 
 #pragma once
+#include <HardwareSerial.h>
 #include <stdint.h>
 
 /**
@@ -23,3 +24,7 @@ enum class Status : uint8_t {
 	VERIFY_FAILED, /* Either the header checksum or the cartridge checksum failed */
 	NOT_SUPPORTED, /* There is no MBC handler for the inserted cartridge */
 };
+
+inline void raiseNotImplemented() {
+	// TODO: I'm not sure what this function should do, so it and the caller are no-ops for now
+}
