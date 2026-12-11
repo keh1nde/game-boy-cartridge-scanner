@@ -32,11 +32,14 @@ void ShiftRegister::initialize() {
 
 	const uint8_t high_address = 0;
 	const uint8_t low_address = 0;
-	const uint8_t control = 0b1110; // 0b11101111
+	const uint8_t control = 0b11110111; // 0b11110111
 
 	SPI.transfer(high_address);
 	SPI.transfer(low_address);
 	SPI.transfer(control);
+
+	digitalWrite(LATCH, HIGH);
+	digitalWrite(LATCH, LOW);
 
 	SPI.endTransaction();
 
@@ -48,7 +51,7 @@ void ShiftRegister::initialize() {
 	Serial.println(F("ShiftRegister initialized"));
 }
 
-Status ShiftRegister::prepareTransmission(const uint16_t address, const uint8_t control, uint32_t &word) {
+Status ShiftRegister::sendTransmission(const uint16_t address, const uint8_t control) {
 	// Note the control bit layout before starting implementation
 	// The bit order is MSB-first
 	// Address = 0000000000000000 + Control = 11110111 (/WR, /RD, /CS, /RES, PHI)
@@ -60,7 +63,7 @@ Status ShiftRegister::prepareTransmission(const uint16_t address, const uint8_t 
 	const int chip_bit = (control >> 2) & 1;
 	const int reset_bit = (control >> 3) & 1;
 
-	if (write_bit && read_bit) return Status::InvalidControl;
+	if (!write_bit && !read_bit) return Status::InvalidControl;
 
 	const uint8_t hi = address >> 8;
 	const uint8_t lo = address & 0xff;
@@ -71,15 +74,10 @@ Status ShiftRegister::prepareTransmission(const uint16_t address, const uint8_t 
 	SPI.transfer(control);
 	SPI.endTransaction();
 
-	// Return OK
-	return Status::OK;
-}
-
-void ShiftRegister::loadTransmission(uint32_t word) {
-	// TODO: Decide usefulness of this function
-}
-
-void ShiftRegister::sendTransmission() {
+	// latch
 	digitalWrite(LATCH, HIGH);
 	digitalWrite(LATCH, LOW);
+
+	// Return OK
+	return Status::OK;
 }

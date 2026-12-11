@@ -16,8 +16,8 @@
 // Port B: D8 to D9 = bits 0 to 1. D10 to D13 are reserved for SPI
 
 enum class Direction : uint8_t {
-	Input, // aka INPUT_PULLUP
-	Output
+	Input = INPUT_PULLUP, // aka INPUT_PULLUP
+	Output = OUTPUT
 };
 
 namespace DataPins {
@@ -31,5 +31,5 @@ namespace DataPins {
 
 	uint8_t readByte();
 
-	void writeByte();
+	void writeByte(uint8_t val);
 }

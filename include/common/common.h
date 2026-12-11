@@ -28,3 +28,15 @@ enum class Status : uint8_t {
 inline void raiseNotImplemented() {
 	// TODO: I'm not sure what this function should do, so it and the caller are no-ops for now
 }
+
+// Control variations (/WR, /RD, /CS, /RES, PHI)
+uint8_t idle_ctrl = 0b11110111; // Clear all control bits
+uint8_t save_idle_ctrl = 0b11010111;
+
+uint8_t write_ctrl = 0b01110111; // Assert Write control
+uint8_t read_ctrl = 0b10110111; // Assert Read control
+uint8_t cs_ctrl = 0b11010111; // Assert CS control
+uint8_t res_ctrl = 0b11100111; // Assert Reset
+
+uint8_t save_write_ctrl = 0b01010111;
+uint8_t save_read_ctrl = 0b10010111;

@@ -41,19 +41,7 @@ namespace ShiftRegister {
 	 *
 	 * @returns OK if successful. INVALID_CONTROL if an invalid control bit combination is entered.
 	 */
-	Status prepareTransmission(uint16_t address, uint8_t control, uint32_t &word);
-
-	/**
-	 * Load a 24-bit word into the shift registers
-	 *
-	 * @param word The 24 bit word (16-bit address + 4-bit control word) to be sent to the cartridge.
-	 */
-	void loadTransmission(uint32_t word);
-
-	/**
-	 * Send the loaded 24-bit word to the cartridge
-	 */
-	void sendTransmission();
+	Status sendTransmission(uint16_t address, uint8_t control);
 
 	/**
 	 * Read the currently loaded word
