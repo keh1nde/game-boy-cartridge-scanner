@@ -37,6 +37,18 @@ namespace DataPins {
 		PORTD = (PORTD & ~PORTD_MASK) | (val & PORTD_MASK);
 		PORTB = (PORTB & ~PORTB_MASK) | (val & PORTB_MASK);
 	}
+
+	void setDirection(const Direction dir) {
+		switch (dir) {
+			case Direction::Input:
+				setRead();
+				break;
+			case Direction::Output:
+				setWrite();
+				break;
+		}
+	}
+
 }
 
 #elif defined(ARDUINO_ARCH_RENESAS_UNO) || defined(ARDUINO_UNOR4_MINIMA)

@@ -15,16 +15,17 @@
 
 using LED = uint8_t;
 
+enum class LED_CTRL : uint8_t {
+	RESET_LEDS = 0, /* All LEDs are deactivated; Used before using other settings */
+	SYSTEM_ACTIVE = 1, /* The Active LED is activated; Set when a cartridge is active */
+	SYSTEM_INACTIVE = 2, /* The Inactive LED is activated; Set when a cartridge is not active */
+	SYSTEM_ERROR = 3, /* The Error LED is activated; Set when the system encounters an error */
+	SYSTEM_STARTUP = 4, /* The System Startup LED is activated; Set when the StatusLEDs complete initialization */
+};
+
 namespace StatusLED {
-	LED Active_LED = A0; // Corresponds to the Active LED
-	LED Inactive_LED = A1; // Corresponds to the Inactive LED
-	LED Error_LED = A2; // Corresponds to the Error LED
 
 	void initialize();
 
-	Status playPattern(uint8_t pattern);
-
-	void on(LED led);
-
-	void off(LED led);
+	Status playPattern(LED_CTRL pattern);
 }

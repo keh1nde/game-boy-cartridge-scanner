@@ -12,6 +12,17 @@
 #include "Arduino.h"
 #include "SPI.h"
 
+namespace {
+	// The word currently loaded onto the shift registers
+	uint32_t currentWord = 0;
+	uint32_t previousWord = 0;
+
+	uint8_t shiftRegisterOut = 11; // D11 == COPI
+	uint8_t OE_CTRL = A4;
+	uint8_t LATCH = A3;
+	uint32_t SR_MAXIMUM_CLOCK = 25000000;
+}
+
 void ShiftRegister::initialize() {
 	// initialize the LEDs, and run a test pattern
 	// TODO: Insert the LED handler when ready
@@ -46,9 +57,8 @@ void ShiftRegister::initialize() {
 	// Set /OE low
 	digitalWrite(OE_CTRL, LOW);
 
-	// Initialize serial link
-	Serial.begin(9600);
-	Serial.println(F("ShiftRegister initialized"));
+	// Print out
+	if (Serial.available()) Serial.println(F("ShiftRegister initialized"));
 }
 
 Status ShiftRegister::sendTransmission(const uint16_t address, const uint8_t control) {
@@ -58,10 +68,10 @@ Status ShiftRegister::sendTransmission(const uint16_t address, const uint8_t con
 
 
 	// Check control word. If /RD and /WR are driven low, return INVALID_CONTROL
-	const int write_bit = control & 1;
-	const int read_bit = (control >> 1) & 1;
-	const int chip_bit = (control >> 2) & 1;
-	const int reset_bit = (control >> 3) & 1;
+	const int write_bit = (control >> 7) & 1;
+	const int read_bit = (control >> 6) & 1;
+	const int chip_bit = (control >> 5) & 1;
+	const int reset_bit = (control >> 4) & 1;
 
 	if (!write_bit && !read_bit) return Status::InvalidControl;
 
