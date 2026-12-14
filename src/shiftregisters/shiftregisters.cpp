@@ -27,6 +27,9 @@ void ShiftRegister::initialize() {
 	// initialize the LEDs, and run a test pattern
 	// TODO: Insert the LED handler when ready
 
+	// Set Latch to OUTPUT
+	pinMode(LATCH, OUTPUT);
+
 	// Set the /OE pin HIGH
 	digitalWrite(OE_CTRL, HIGH);
 

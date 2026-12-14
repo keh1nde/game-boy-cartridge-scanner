@@ -39,12 +39,19 @@ Status StatusLED::playPattern(const LED_CTRL pattern) {
 			digitalWrite(Error_LED, LOW);
 			break;
 		case LED_CTRL::SYSTEM_ACTIVE:
+			digitalWrite(Inactive_LED, LOW);
 			digitalWrite(Active_LED, HIGH);
+			digitalWrite(Error_LED, LOW);
 			break;
 		case LED_CTRL::SYSTEM_INACTIVE:
+			digitalWrite(Active_LED, LOW);
 			digitalWrite(Inactive_LED, HIGH);
+			digitalWrite(Error_LED, LOW);
+
 			break;
 		case LED_CTRL::SYSTEM_ERROR:
+			digitalWrite(Active_LED, LOW);
+			digitalWrite(Inactive_LED, LOW);
 			digitalWrite(Error_LED, HIGH);
 			break;
 		case LED_CTRL::SYSTEM_STARTUP:
@@ -53,9 +60,6 @@ Status StatusLED::playPattern(const LED_CTRL pattern) {
 
 			digitalWrite(Active_LED, HIGH); delay(100);
 			digitalWrite(Active_LED, LOW); delay(100);
-
-			digitalWrite(Error_LED, HIGH); delay(100);
-			digitalWrite(Error_LED, LOW); delay(100);
 
 			digitalWrite(Error_LED, HIGH); delay(100);
 			digitalWrite(Error_LED, LOW); delay(100);
