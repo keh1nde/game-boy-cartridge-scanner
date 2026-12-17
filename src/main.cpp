@@ -9,6 +9,7 @@
 #include "data-pins/data-hal.h"
 #include "status-leds/StatusLED.h"
 #include "shiftregisters/shiftregisters.h"
+#include "protocol/protocol.h"
 
 static int  setting = 0;
 static bool needsSend = true;   // send once at startup
@@ -24,42 +25,37 @@ void sendCurrent() {
 	StatusLED::playPattern(LED_CTRL::SYSTEM_INACTIVE);
 }
 
+namespace {
+	// The client sends a dump as many commands in a row. The Active LED stays on until no command
+	// has arrived for this long, so it doesn't flicker (or briefly show Inactive) between chunks.
+	constexpr unsigned long active_hold_ms = 500;
+
+	bool isActive = false;
+	unsigned long lastCommandTime = 0;
+}
+
 void setup() {
 	Serial.begin(115200);
-	Serial.println("Program started\n");
-
-	StatusLED::initialize();
-	StatusLED::playPattern(LED_CTRL::SYSTEM_STARTUP);
-	StatusLED::playPattern(LED_CTRL::SYSTEM_INACTIVE);
-	Serial.println("StatusLEDs set InActive\n");
-
-	delay(1000);
-
-	StatusLED::playPattern(LED_CTRL::SYSTEM_INACTIVE);
-	Serial.println("StatusLEDs set Inactive\n");
-
+	StatusLED::initialize(); // Also plays the startup pattern
 	ShiftRegister::initialize();
-	Serial.println("ShiftRegister OK\n");
-
 	DataPins::setDirection(Direction::Input);
-	DataPins::writeByte(0x55);
 
-	Serial.println("DataPins OK\n");
-
-	Status result = Cartridge::registerCartridge();
-	if (result == Status::HEADER_READ_FAILED) Serial.println("Header read failed");
-	else if (result == Status::CHECKSUM_FAILED) Serial.println("Checksum failed; Cartridge OK");
-	else if (result == Status::OK) Serial.println("Checksum succeeded; Cartridge OK");
-
-	const uint8_t byte = DataPins::readByte();
-	Serial.print(byte, HEX);
-
-	Serial.println("Program OK\n");
-	Serial.println("Press any button to move to the next line, or clear to clear the shift registers\n");
-
-
+	StatusLED::playPattern(LED_CTRL::SYSTEM_INACTIVE);
 }
 
 void loop() {
+	if (Serial.available()) {
+		if (!isActive) {
+			StatusLED::playPattern(LED_CTRL::SYSTEM_ACTIVE);
+			isActive = true;
+		}
 
+		Protocol::process();
+		lastCommandTime = millis();
+	}
+
+	if (isActive && millis() - lastCommandTime > active_hold_ms) {
+		StatusLED::playPattern(LED_CTRL::SYSTEM_INACTIVE);
+		isActive = false;
+	}
 }
